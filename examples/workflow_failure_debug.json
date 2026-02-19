@@ -1,0 +1,37 @@
+{
+  "auto_end_session": true,
+  "calls": [
+    {
+      "tool": "android_start_session",
+      "arguments": {
+        "app_package": "com.example",
+        "app_activity": ".MainActivity"
+      }
+    },
+    {
+      "tool": "android_ui_snapshot",
+      "arguments": {
+        "include_screenshot": true,
+        "max_nodes": 1500
+      }
+    },
+    {
+      "tool": "android_find_best_match",
+      "arguments": {
+        "query_text": "登录",
+        "top_k": 8,
+        "only_actionable": true,
+        "min_score": 0.4
+      }
+    },
+    {
+      "tool": "android_collect_logs",
+      "arguments": {
+        "lines": 500,
+        "since_seconds": 120,
+        "grep_regex": "(?i)(error|exception|fatal|anr)",
+        "redact_sensitive": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "task": "验证 Android 登录流程并在失败时收集证据",
+  "tool_calls": [
+    {
+      "name": "android_start_session",
+      "arguments": {
+        "app_package": "com.example",
+        "app_activity": ".MainActivity"
+      }
+    },
+    {
+      "name": "android_run_steps",
+      "arguments": {
+        "steps": [
+          {
+            "action": "wait_visible",
+            "selector": {"using": "id", "value": "com.example:id/username"}
+          },
+          {
+            "action": "tap",
+            "selector": {"using": "id", "value": "com.example:id/login"}
+          }
+        ],
+        "fail_fast": true
+      }
+    },
+    {
+      "name": "android_ui_snapshot",
+      "arguments": {
+        "include_screenshot": true,
+        "max_nodes": 1200
+      },
+      "when": "run_steps_failed"
+    },
+    {
+      "name": "android_find_best_match",
+      "arguments": {
+        "query_text": "登录",
+        "top_k": 5
+      },
+      "when": "run_steps_failed"
+    },
+    {
+      "name": "android_collect_logs",
+      "arguments": {
+        "lines": 300,
+        "since_seconds": 90,
+        "grep_regex": "(?i)(error|exception|fatal)",
+        "redact_sensitive": true
+      },
+      "when": "run_steps_failed"
+    },
+    {
+      "name": "android_end_session",
+      "arguments": {},
+      "always": true
+    }
+  ]
+}

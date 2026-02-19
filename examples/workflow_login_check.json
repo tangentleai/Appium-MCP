@@ -1,0 +1,49 @@
+{
+  "auto_end_session": true,
+  "calls": [
+    {
+      "tool": "android_start_session",
+      "arguments": {
+        "app_package": "com.example",
+        "app_activity": ".MainActivity",
+        "device_name": "Android",
+        "appium_server_url": "http://127.0.0.1:4723",
+        "no_reset": true
+      }
+    },
+    {
+      "tool": "android_run_steps",
+      "arguments": {
+        "fail_fast": true,
+        "steps": [
+          {
+            "action": "wait_visible",
+            "selector": {"using": "id", "value": "com.example:id/username"},
+            "timeout_ms": 15000
+          },
+          {
+            "action": "type",
+            "selector": {"using": "id", "value": "com.example:id/username"},
+            "text": "test",
+            "clear": true
+          },
+          {
+            "action": "type",
+            "selector": {"using": "id", "value": "com.example:id/password"},
+            "text": "123456",
+            "clear": true
+          },
+          {
+            "action": "tap",
+            "selector": {"using": "id", "value": "com.example:id/login"}
+          },
+          {
+            "action": "wait_visible",
+            "selector": {"using": "id", "value": "com.example:id/home_title"},
+            "timeout_ms": 15000
+          }
+        ]
+      }
+    }
+  ]
+}
